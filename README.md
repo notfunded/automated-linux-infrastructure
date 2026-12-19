@@ -22,7 +22,8 @@ automating an Ubuntu Linux server.
 - [x] Network configuration inspection
 - [x] User and group management
 - [x] Least-privilege validation
-- [ ] Shared directory permissions
+- [x] Shared directory permissions
+- [x] Repeatable Bash permissions automation
 - [ ] SSH hardening
 - [ ] Firewall configuration
 - [ ] Nginx deployment

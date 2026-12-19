@@ -68,3 +68,57 @@ Observed result:
 
 The test confirmed that the devops account does not
 have admin privileges.
+
+## Phase 2B: Filesystem Access Controls
+
+Created a restricted engineering directory with group-based
+access controls and setgid inheritance.
+
+    sudo mkdir -p /srv/engineering
+    sudo chown root:engineering /srv/engineering
+    sudo chmod 2770 /srv/engineering
+
+### Validation Results
+
+- Directory ownership: root:engineering
+- Directory permissions: 2770
+- Engineering user successfully created and read files.
+- New files inherited the engineering group.
+- Unauthorized directory listing was denied.
+- Unauthorized file reading was denied.
+
+Evidence: [Filesystem permissions](../evidence/filesystem-permissions.txt)
+
+## Phase 3: Bash Configuration Automation
+
+Developed a reusable Bash script to automate directory
+creation, ownership assignment, and permission configuration.
+
+### Implementation
+
+- Bash strict-mode error handling.
+- Repeatable directory creation using mkdir -p.
+- Remote script transfer and execution using Multipass.
+- Syntax validation using bash -n.
+- Configuration verification using ls -ld.
+
+### Test Results
+
+| Test | Result |
+|---|---|
+| Syntax validation | Passed |
+| First execution | Exit status 0 |
+| Second execution | Exit status 0 |
+| Directory ownership | root:engineering |
+| Directory permissions | 2770 |
+
+Repeated execution maintained the intended configuration.
+
+### Current Dependency
+
+The engineering group must exist before executing the script.
+This dependency will be handled by the final provisioning script.
+
+Script: [configure-permissions.sh](../scripts/configure-permissions.sh)
+
+Evidence: [Automation results](../evidence/permissions-automation.txt)

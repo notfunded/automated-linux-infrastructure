@@ -1,0 +1,11 @@
+=== Directory permissions ===
+drwxrws--- 2 root engineering 4096 Dec 17 21:33 /srv/engineering
+=== File permissions ===
+total 4
+-rw-rw-r-- 1 devops engineering 37 Dec 17 21:33 deployment.txt
+=== Authorized access ===
+Engineering deployment configuration
+=== Unauthorized directory access ===
+ls: cannot open directory '/srv/engineering': Permission denied
+=== Unauthorized file access ===
+cat: /srv/engineering/deployment.txt: Permission denied

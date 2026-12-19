@@ -1,0 +1,10 @@
+=== First execution ===
+Configuring engineering directory...
+Configuration complete.
+drwxrws--- 2 root engineering 4096 Dec 17 21:33 /srv/engineering
+Exit status: 0
+=== Second execution ===
+Configuring engineering directory...
+Configuration complete.
+drwxrws--- 2 root engineering 4096 Dec 17 21:33 /srv/engineering
+Exit status: 0
